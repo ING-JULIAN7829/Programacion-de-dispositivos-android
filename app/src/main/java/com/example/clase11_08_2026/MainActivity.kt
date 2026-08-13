@@ -6,6 +6,7 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -30,7 +31,7 @@ class MainActivity : AppCompatActivity() , View.OnClickListener{
         etPais = findViewById<EditText>(R.id.editPais)
         btAdicionar = findViewById<Button>(R.id.botonAdicionar)
         spPaises= findViewById<Spinner>(R.id.spinnerPaises)
-        btAdicionar.setOnClickListener { this }
+
         listPaises= ArrayList<String>()
         listPaises.add("Venecos")
         listPaises.add("Palomos")
@@ -39,7 +40,7 @@ class MainActivity : AppCompatActivity() , View.OnClickListener{
         adaptePaises.setDropDownViewResource(android.R.layout.simple_list_item_1)
         spPaises.setAdapter(adaptePaises)
 
-
+        btAdicionar.setOnClickListener(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -48,6 +49,28 @@ class MainActivity : AppCompatActivity() , View.OnClickListener{
     }
 
     override fun onClick(v: View?) {
-        TODO("Not yet implemented")
+        //Registrar ciudad
+        var paisEscrito = etPais.text.toString()
+
+        //Que el campo no este vacio
+        if(paisEscrito.isBlank()) {
+            Toast.makeText(this ,  "Error campos vacios" ,  Toast.LENGTH_SHORT) .show()
+        }
+
+
+        //Que no se repita una ciudad
+        for (city in listPaises) {
+            if(city.equals(paisEscrito , ignoreCase = true)) {
+                Toast.makeText(this , "Ciuadad ya registrada" , Toast.LENGTH_SHORT).show()
+                return;
+            }
+        }
+
+        etPais.setText("")
+        listPaises.add(paisEscrito)
+        adaptePaises.notifyDataSetChanged()
+
+
+
     }
 }
