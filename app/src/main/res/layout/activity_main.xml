@@ -15,7 +15,6 @@
     tools:context=".MainActivity">
 
 
-
     <TextView
 
         android:id="@+id/textViewPrimera"
@@ -24,22 +23,22 @@
 
         android:layout_height="wrap_content"
 
+        android:layout_marginTop="16dp"
+
+        android:layout_marginBottom="188dp"
+
         android:text="Primera Actividad"
 
         android:textSize="20sp"
 
         android:textStyle="bold"
 
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tvConfirmacion"
 
         app:layout_constraintEnd_toEndOf="parent"
-
         app:layout_constraintStart_toStartOf="parent"
-
         app:layout_constraintTop_toTopOf="parent"
-
         app:layout_constraintVertical_bias="0.022" />
-
 
 
     <TextView
@@ -71,7 +70,6 @@
         app:layout_constraintTop_toTopOf="@+id/textViewPrimera" />
 
 
-
     <EditText
 
         android:id="@+id/editTextUsuario"
@@ -95,7 +93,6 @@
         app:layout_constraintStart_toEndOf="@+id/textViewUsuario" />
 
 
-
     <TextView
 
         android:id="@+id/textViewContra"
@@ -113,7 +110,6 @@
         app:layout_constraintBaseline_toBaselineOf="@+id/editTextContra"
 
         app:layout_constraintEnd_toStartOf="@+id/editTextContra" />
-
 
 
     <EditText
@@ -137,7 +133,6 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 
-
     <Button
 
         android:id="@+id/buttonEnviar"
@@ -156,6 +151,16 @@
 
         app:layout_constraintTop_toBottomOf="@+id/editTextContra" />
 
+    <TextView
+        android:id="@+id/tvConfirmacion"
+        android:layout_width="220dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginBottom="450dp"
+        android:text="TextView"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewPrimera" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
